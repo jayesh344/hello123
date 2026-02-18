@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 7 - Animation & Hover Effects</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(-45deg,#667eea,#764ba2,#ff9800,#e91e63);
+    background-size:400% 400%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+    margin:0;
+    color:white;
+    animation: gradientMove 8s ease infinite, fadeIn 1.5s ease-in;
+}
+
+/* Gradient Animation */
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Fade In */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* ================= BUTTON HOVER + BOUNCE ================= */
+.btn{
+    padding:12px 25px;
+    border:none;
+    background:#ff9800;
+    color:white;
+    font-size:18px;
+    border-radius:30px;
+    cursor:pointer;
+    transition: all 0.4s ease;
+    margin:20px;
+    animation: bounce 2s infinite;
+}
+
+.btn:hover{
+    background:#e91e63;
+    transform:scale(1.1) rotate(5deg);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+/* ================= 3D FLIP CARD ================= */
+
+.flip-card{
+    width:250px;
+    height:150px;
+    perspective:1000px;
+    margin-top:20px;
+    animation:pulse 2s infinite;
+}
+
+.flip-inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transition:transform 0.6s;
+    transform-style:preserve-3d;
+}
+
+.flip-card:hover .flip-inner{
+    transform:rotateY(180deg);
+}
+
+.flip-front, .flip-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:15px;
+    backface-visibility:hidden;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.flip-front{
+    background:white;
+    color:black;
+}
+
+.flip-back{
+    background:#ff9800;
+    color:white;
+    transform:rotateY(180deg);
+}
+
+/* Pulse Glow */
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,255,255,0.5);}
+    70%{box-shadow:0 0 0 20px rgba(255,255,255,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,255,255,0);}
+}
+
+/* ================= TEXT ANIMATION ================= */
+.animated-text{
+    font-size:28px;
+    margin-bottom:10px;
+    animation: colorChange 3s infinite alternate;
+}
+
+@keyframes colorChange{
+    0%{color:white;}
+    50%{color:yellow;}
+    100%{color:#00ffcc;}
+}
+
+/* Typing Effect */
+.typing{
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:3px solid white;
+    width:0;
+    animation: typing 3s steps(20) forwards, blink 0.7s infinite;
+    margin-bottom:20px;
+}
+
+@keyframes typing{
+    from{width:0;}
+    to{width:250px;}
+}
+
+@keyframes blink{
+    50%{border-color:transparent;}
+}
+
+/* ================= LOADING ANIMATION ================= */
+.loader{
+    margin-top:30px;
+    width:50px;
+    height:50px;
+    border:6px solid white;
+    border-top:6px solid #ff9800;
+    border-radius:50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 class="animated-text">CSS Animation Demo</h1>
+
+<h2 class="typing">Welcome Jayesh 👨‍💻</h2>
+
+<button class="btn">Hover Me</button>
+
+<div class="flip-card">
+    <div class="flip-inner">
+        <div class="flip-front">Front Side</div>
+        <div class="flip-back">Back Side</div>
+    </div>
+</div>
+
+<div class="loader"></div>
+
+</body>
+</html>
